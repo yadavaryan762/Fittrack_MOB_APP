@@ -23,6 +23,12 @@
     },
     "plugins": [
       "expo-font"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "c553ce87-3a45-4cad-bb58-b10cc8ca6651"
+      }
+    },
+    "owner": "yadavaryan762"
   }
 }
