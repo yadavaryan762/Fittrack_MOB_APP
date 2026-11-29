@@ -41,10 +41,10 @@ export default function GoalSettingModal({ visible, onClose }) {
   }, [visible, goals]);
 
   const handleSave = () => {
-    const parsedSteps = parseInt(stepGoal, 10);
-    const parsedWater = parseInt(waterGoal, 10);
-    const parsedCalories = parseInt(calorieGoal, 10);
-    const parsedDuration = parseInt(durationGoal, 10);
+    const parsedSteps = parseInt((stepGoal || '').trim(), 10);
+    const parsedWater = parseInt((waterGoal || '').trim(), 10);
+    const parsedCalories = parseInt((calorieGoal || '').trim(), 10);
+    const parsedDuration = parseInt((durationGoal || '').trim(), 10);
 
     // Validation
     if (

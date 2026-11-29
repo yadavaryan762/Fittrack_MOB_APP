@@ -41,7 +41,8 @@ export default function ManualEntryModal({
   }, [visible, currentValue, isAbsoluteSet]);
 
   const handleConfirm = () => {
-    const num = parseInt(value, 10);
+    const trimmed = (value || '').trim();
+    const num = parseInt(trimmed, 10);
     if (isNaN(num) || num < 0) {
       setError('Please enter a valid positive number');
       return;

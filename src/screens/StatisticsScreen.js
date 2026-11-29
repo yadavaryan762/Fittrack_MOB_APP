@@ -40,11 +40,13 @@ export default function StatisticsScreen() {
     workouts.forEach((w) => {
       if (w.date) {
         const d = new Date(w.date);
-        const dayIdx = (d.getDay() + 6) % 7;
-        const dayName = daysOrder[dayIdx];
-        if (dayMap[dayName]) {
-          dayMap[dayName].duration += w.duration || 0;
-          dayMap[dayName].calories += w.calories || 0;
+        if (!isNaN(d.getTime())) {
+          const dayIdx = (d.getDay() + 6) % 7;
+          const dayName = daysOrder[dayIdx];
+          if (dayMap[dayName]) {
+            dayMap[dayName].duration += w.duration || 0;
+            dayMap[dayName].calories += w.calories || 0;
+          }
         }
       }
     });

@@ -89,17 +89,14 @@ export default function WorkoutFormModal({
       return;
     }
 
-    if (!date.trim()) {
-      setErrorMessage('Please provide a workout date (YYYY-MM-DD).');
-      return;
-    }
+    const finalDate = date.trim() || new Date().toISOString().split('T')[0];
 
     onSubmit({
       name: name.trim(),
       category,
       duration: parsedDuration,
       calories: parsedCalories,
-      date: date.trim(),
+      date: finalDate,
       notes: notes.trim(),
     });
 
